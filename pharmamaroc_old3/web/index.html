@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaMaroc — trouver un médicament moins cher</title>
+  <meta name="description" content="Recherchez un médicament, comparez son prix avec les génériques équivalents et trouvez un établissement de santé public au Maroc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230E6E52'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+</head>
+<body>
+  <a class="saut" href="#principal">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__in">
+      <a class="marque" href="/" aria-label="PharmaMaroc, accueil">
+        <svg class="marque__croix" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg>
+        <span>PharmaMaroc</span>
+      </a>
+      <nav class="onglets" aria-label="Sections">
+        <button class="onglet" data-vue="medicaments" aria-current="page">Médicaments</button>
+        <button class="onglet" data-vue="etablissements">Où se soigner</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal">
+    <!-- ============ MÉDICAMENTS ============ -->
+    <section class="vue" id="vue-medicaments">
+      <div class="recherche">
+        <h1 class="recherche__titre">Quel médicament cherchez‑vous&nbsp;?</h1>
+        <p class="recherche__aide">Tapez le nom écrit sur la boîte ou l'ordonnance, même avec des fautes, en français ou en arabe.</p>
+        <form class="champ" role="search" id="form-recherche">
+          <label for="q" class="visuellement-cache">Nom du médicament</label>
+          <svg class="champ__loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" name="q" type="search" autocomplete="off" dir="auto"
+                 placeholder="ex. doliprane 1000, amoxicilline, دوليبران" maxlength="100">
+          <button type="submit" class="champ__bouton">Rechercher</button>
+        </form>
+        <div class="exemples" aria-label="Exemples de recherche">
+          <span>Essayer :</span>
+          <button type="button" class="exemple">doliprane 1000</button>
+          <button type="button" class="exemple">ogmentin</button>
+          <button type="button" class="exemple" dir="rtl">دوليبران</button>
+          <button type="button" class="exemple">mopral 20</button>
+        </div>
+      </div>
+
+      <div class="disposition">
+        <div class="resultats" aria-live="polite">
+          <p class="etat" id="etat-recherche">Les résultats s'afficheront ici.</p>
+          <ol class="liste" id="liste-resultats"></ol>
+        </div>
+
+        <aside class="panneau" id="panneau" aria-label="Équivalents" hidden>
+          <button class="panneau__fermer" id="fermer-panneau" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <div id="contenu-panneau"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ÉTABLISSEMENTS ============ -->
+    <section class="vue" id="vue-etablissements" hidden>
+      <div class="recherche recherche--compacte">
+        <h1 class="recherche__titre">Où se soigner près de chez vous&nbsp;?</h1>
+        <p class="recherche__aide">Hôpitaux et centres de santé publics, d'après la liste officielle du ministère de la Santé (2022).</p>
+        <form class="filtres" id="form-etab">
+          <label>Région
+            <select id="f-region"><option value="">Toutes les régions</option></select>
+          </label>
+          <label>Type
+            <select id="f-type">
+              <option value="">Tous</option>
+              <option value="Hôpital">Hôpitaux</option>
+              <option value="Soins de santé primaire">Centres de santé</option>
+            </select>
+          </label>
+          <label>Ville ou commune
+            <input id="f-commune" type="search" placeholder="ex. Salé" autocomplete="off">
+          </label>
+          <button type="submit" class="champ__bouton">Afficher</button>
+        </form>
+      </div>
+      <div class="etab" aria-live="polite">
+        <p class="etat" id="etat-etab"></p>
+        <ul class="etab__liste" id="liste-etab"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="pied__alerte"><strong>Information uniquement.</strong> Ne changez jamais de traitement sans l'avis de votre médecin ou de votre pharmacien.</p>
+    <p>Données publiques de <a href="https://data.gov.ma" rel="noopener">data.gov.ma</a> : référentiel des médicaments CNOPS (prix de 2014, susceptibles d'avoir changé) et établissements de santé publics (2022).</p>
+    <p class="pied__tech" id="pied-modele">Moteur de recherche : chargement…</p>
+  </footer>
+
+  <template id="tpl-resultat">
+    <li class="res">
+      <button class="res__corps" type="button">
+        <span class="res__nom"></span>
+        <span class="res__details"></span>
+        <span class="res__badges"></span>
+      </button>
+      <span class="res__prix"></span>
+      <span class="res__avis" role="group" aria-label="Ce résultat vous a-t-il aidé ?">
+        <button type="button" class="avis" data-utile="true" aria-label="Résultat utile" title="Résultat utile">👍</button>
+        <button type="button" class="avis" data-utile="false" aria-label="Résultat pas utile" title="Pas le bon résultat">👎</button>
+      </span>
+    </li>
+  </template>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# PharmaMaroc
+
+Application web et mobile qui aide à trouver les médicaments génériques équivalents,
+à comparer leurs prix et à localiser les établissements de santé publics au Maroc.
+Données : data.gov.ma (référentiel des médicaments CNOPS, hôpitaux 2022, établissements de soins de santé primaire 2022).
+
+> Information uniquement. Ne changez jamais de traitement sans l'avis de votre médecin ou pharmacien.
+
+## Structure
+```
+pharmamaroc/
+├── data/raw/                  fichiers originaux data.gov.ma (ne pas modifier)
+├── data/processed/            données nettoyées (générées par 01_eda)
+├── data/eval/requetes_test.csv  232 requêtes de test du moteur (versionné)
+├── notebooks/01_eda.ipynb     phase 1 : exploration et nettoyage
+├── notebooks/02_search.ipynb  phase 3 : moteurs de recherche + MLflow
+├── src/data_prep.py           nettoyage (réutilisé par le pipeline)
+├── src/search.py              5 moteurs de recherche + évaluation
+├── src/search_model.py        modèle MLflow pyfunc ("modèle à partir du code")
+├── models/champion/           modèle champion exporté du registre MLflow (copié dans Docker)
+├── web/                       site web (servi par l'API sur http://127.0.0.1:8000)
+├── api/main.py                API FastAPI (phase 4)
+├── api/schemas.py             formats des réponses
+├── tests/test_api.py          tests automatiques de l'API
+├── scripts/                   génération des notebooks, du jeu de test, export du champion
+├── Dockerfile, docker-compose.yml, requirements-api.txt
+```
+
+## Commandes utiles (à la racine, environnement activé)
+| But | Commande |
+|---|---|
+| Installer | `pip install -r requirements.txt` |
+| Notebooks | `jupyter notebook` (01_eda puis 02_search, "Run All") |
+| Interface MLflow | `mlflow ui --backend-store-uri sqlite:///mlflow.db` → http://127.0.0.1:5000 |
+| Exporter le champion | `python scripts/export_champion.py` |
+| Lancer le site + l'API | `uvicorn api.main:app --reload` → site : http://127.0.0.1:8000 · doc API : /docs |
+| Tests | `python -m pytest -q` |
+| Docker | `docker compose up --build` → http://127.0.0.1:8000/docs |
+
+## Endpoints de l'API
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET | `/health` | État de l'API et version du modèle |
+| GET | `/search?q=doliprane 1000&k=10` | Recherche intelligente (fautes, arabe, dosage) |
+| GET | `/medicaments/{code}` | Fiche d'un médicament |
+| GET | `/medicaments/{code}/equivalents` | Équivalents stricts, du moins cher au plus cher, avec l'économie |
+| GET | `/etablissements?region=Rabat&type=Hôpital` | Hôpitaux et centres de santé |
+| GET | `/regions` | Liste des régions |
+| POST | `/feedback` | 👍/👎 sur un résultat (boucle de retour MLOps) |
+| GET | `/metrics` | Métriques Prometheus (latence, requêtes) |

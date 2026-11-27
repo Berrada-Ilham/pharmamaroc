@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python pipeline/prepare.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: c10e3449d28801b342b7e634ab431f20.dir
+      size: 666439
+      nfiles: 3
+    - path: pipeline/prepare.py
+      hash: md5
+      md5: 810cb25d92827de01ce431602bde78f6
+      size: 1299
+    - path: src/data_prep.py
+      hash: md5
+      md5: f10e8e4c324ab53b296e51766b893fd1
+      size: 11104
+    - path: src/search.py
+      hash: md5
+      md5: 1a88fcf754844f457c68184db8a477a5
+      size: 13411
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: e656e0843e2f690fe7b440c159562b30.dir
+      size: 1052880
+      nfiles: 5
+  eval_set:
+    cmd: python scripts/build_eval_set.py
+    deps:
+    - path: data/processed/medicaments.parquet
+      hash: md5
+      md5: 4459f070b900cd47ef65332dc26739ab
+      size: 487492
+    - path: scripts/build_eval_set.py
+      hash: md5
+      md5: 316a13b478a37b0b449b733da3765214
+      size: 8975
+    params:
+      params.yaml:
+        eval_set:
+          graine: 42
+          n_marques_generees: 40
+    outs:
+    - path: data/eval/requetes_test.csv
+      hash: md5
+      md5: 48d1c9c6e704fc323e110de1f4ac9c4c
+      size: 10281
+  train:
+    cmd: python pipeline/train.py
+    deps:
+    - path: data/eval/requetes_test.csv
+      hash: md5
+      md5: 48d1c9c6e704fc323e110de1f4ac9c4c
+      size: 10281
+    - path: data/processed/corpus_recherche.parquet
+      hash: md5
+      md5: d8d6c4e31a58362d22be95dbe835dd9d
+      size: 352958
+    - path: pipeline/train.py
+      hash: md5
+      md5: 27916c807d992b293e13865b64a88c01
+      size: 5310
+    - path: src/search.py
+      hash: md5
+      md5: 1a88fcf754844f457c68184db8a477a5
+      size: 13411
+    - path: src/search_model.py
+      hash: md5
+      md5: 3aae05b608ea4371dba2015928778d1a
+      size: 1595
+    params:
+      params.yaml:
+        hybride:
+          w_tfidf: 0.4
+          w_fuzzy: 0.3
+          w_phon: 0.3
+          bonus_dosage: 0.25
+          n_candidats: 150
+        moteurs_compares:
+        - exact
+        - tfidf
+        - fuzzy
+        - hybride
+    outs:
+    - path: metrics/search.json
+      hash: md5
+      md5: b6aae56dc90a00125b587d3c400e21d8
+      size: 729
+  export:
+    cmd: python scripts/export_champion.py
+    deps:
+    - path: metrics/search.json
+      hash: md5
+      md5: b6aae56dc90a00125b587d3c400e21d8
+      size: 729
+    - path: scripts/export_champion.py
+      hash: md5
+      md5: d0c1c7eb79304283726415414fc7d2c2
+      size: 1808
+    outs:
+    - path: models/champion
+      hash: md5
+      md5: ae958113ee2270396b75c6a4b495761c.dir
+      size: 382211
+      nfiles: 11

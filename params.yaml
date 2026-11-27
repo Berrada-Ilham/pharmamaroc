@@ -1,0 +1,20 @@
+# Paramètres du pipeline : toute modification ici relance automatiquement les étapes concernées (dvc repro)
+eval_set:
+  graine: 42
+  n_marques_generees: 40
+
+moteurs_compares: [exact, tfidf, fuzzy, hybride]
+
+hybride:
+  w_tfidf: 0.40
+  w_fuzzy: 0.30
+  w_phon: 0.30
+  bonus_dosage: 0.25
+  n_candidats: 150
+
+# Contrôle qualité : le déploiement est BLOQUÉ si le champion passe sous ces seuils
+quality_gate:
+  recall_at_5_min: 0.95
+  mrr_at_10_min: 0.90
+  recall_at_5_arabe_min: 0.90
+  latence_p95_ms_max: 100

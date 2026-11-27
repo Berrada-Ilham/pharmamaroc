@@ -1,0 +1,45 @@
+artifact_path: file:///home/claude/pharmamaroc/mlruns/models/m-ada8721dee9b43ddadb984306f53ff49/artifacts
+flavors:
+  python_function:
+    artifacts:
+      corpus:
+        path: artifacts/corpus_recherche.parquet
+        uri: /home/claude/pharmamaroc/data/processed/corpus_recherche.parquet
+    cloudpickle_version: 3.1.2
+    code: code
+    config:
+      k: 10
+      moteur: hybride
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pyfunc.loaders.code_model
+    model_code_path: /home/claude/pharmamaroc/src/search_model.py
+    python_version: 3.13.18
+    streamable: false
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-ada8721dee9b43ddadb984306f53ff49
+model_size_bytes: 354868
+model_uuid: m-ada8721dee9b43ddadb984306f53ff49
+prompts: null
+run_id: 9cc2a92d5730408795d5ed889023e226
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "string", "name": "requete", "required": true}]'
+  outputs: '[{"type": "string", "name": "requete", "required": true}, {"type": "long",
+    "name": "rang", "required": true}, {"type": "string", "name": "code", "required":
+    true}, {"type": "string", "name": "nom", "required": true}, {"type": "string",
+    "name": "dci", "required": true}, {"type": "string", "name": "dosage_norm", "required":
+    true}, {"type": "string", "name": "unite_norm", "required": true}, {"type": "string",
+    "name": "forme", "required": true}, {"type": "string", "name": "type_libelle",
+    "required": true}, {"type": "double", "name": "ppv", "required": true}, {"type":
+    "long", "name": "taux_remb", "required": true}, {"type": "string", "name": "cle_equivalence",
+    "required": true}]'
+  params: '[{"name": "k", "default": 10, "shape": null, "type": "long"}]'
+type_hint_from_example: false
+utc_time_created: '2026-11-27 18:07:09.377583'

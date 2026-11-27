@@ -1,0 +1,45 @@
+# Pipeline PharmaMaroc : `dvc repro` relance UNIQUEMENT les étapes dont une entrée a changé.
+# Graphe : prepare -> eval_set -> train -> export        (voir : dvc dag)
+stages:
+  prepare:
+    cmd: python pipeline/prepare.py
+    deps:
+      - data/raw
+      - src/data_prep.py
+      - src/search.py
+      - pipeline/prepare.py
+    outs:
+      - data/processed
+
+  eval_set:
+    cmd: python scripts/build_eval_set.py
+    deps:
+      - data/processed/medicaments.parquet
+      - scripts/build_eval_set.py
+    params:
+      - eval_set
+    outs:
+      - data/eval/requetes_test.csv
+
+  train:
+    cmd: python pipeline/train.py
+    deps:
+      - data/processed/corpus_recherche.parquet
+      - data/eval/requetes_test.csv
+      - src/search.py
+      - src/search_model.py
+      - pipeline/train.py
+    params:
+      - moteurs_compares
+      - hybride
+    metrics:
+      - metrics/search.json:
+          cache: false
+
+  export:
+    cmd: python scripts/export_champion.py
+    deps:
+      - metrics/search.json
+      - scripts/export_champion.py
+    outs:
+      - models/champion

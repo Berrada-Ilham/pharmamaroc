@@ -1,0 +1,6 @@
+mlflow==3.18.0
+pandas
+pyarrow
+numpy
+scikit-learn
+rapidfuzz

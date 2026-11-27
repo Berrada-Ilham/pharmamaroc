@@ -1,0 +1,15 @@
+# Lance l'API : docker compose up --build
+# (les services de surveillance Prometheus/Grafana seront ajoutés en phase 6)
+services:
+  api:
+    build: .
+    image: pharmamaroc-api:latest
+    container_name: pharmamaroc-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - feedback:/app/data/feedback   # les 👍/👎 survivent au redémarrage du conteneur
+    restart: unless-stopped
+
+volumes:
+  feedback:

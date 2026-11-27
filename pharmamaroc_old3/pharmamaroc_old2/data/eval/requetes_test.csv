@@ -1,0 +1,233 @@
+requete,categorie,type_cible,cible,dosage_mg,source
+dolipran,phonetique,nom,DOLIPRANE,,manuelle
+doliprene,phonetique,nom,DOLIPRANE,,manuelle
+ogmentin,phonetique,nom,AUGMENTIN,,manuelle
+augmantin,phonetique,nom,AUGMENTIN,,manuelle
+amoxile,phonetique,nom,AMOXIL,,manuelle
+clamoxil,phonetique,nom,CLAMOXYL,,manuelle
+voltaren,phonetique,nom,VOLTARENE,,manuelle
+voltarenne,phonetique,nom,VOLTARENE,,manuelle
+glucofage,phonetique,nom,GLUCOPHAGE,,manuelle
+spasfone,phonetique,nom,SPASFON,,manuelle
+smekta,phonetique,nom,SMECTA,,manuelle
+zitromax,phonetique,nom,ZITHROMAX,,manuelle
+ciproxin,phonetique,nom,CIPROXINE,,manuelle
+efferalgane,phonetique,nom,EFFERALGAN,,manuelle
+lasilixe,phonetique,nom,LASILIX,,manuelle
+kardegik,phonetique,nom,KARDEGIC,,manuelle
+ventolin,phonetique,nom,VENTOLINE,,manuelle
+seretid,phonetique,nom,SERETIDE,,manuelle
+profenide,phonetique,nom,PROFENID,,manuelle
+flagil,phonetique,nom,FLAGYL,,manuelle
+diamikron,phonetique,nom,DIAMICRON,,manuelle
+coversil,phonetique,nom,COVERSYL,,manuelle
+zirtec,phonetique,nom,ZYRTEC,,manuelle
+clarityn,phonetique,nom,CLARITYNE,,manuelle
+levotirox,phonetique,nom,LEVOTHYROX,,manuelle
+maxilaze,phonetique,nom,MAXILASE,,manuelle
+motilium sirop,phonetique,nom,MOTILIUM,,manuelle
+primperane,phonetique,nom,PRIMPERAN,,manuelle
+debridate,phonetique,nom,DEBRIDAT,,manuelle
+gaviscone,phonetique,nom,GAVISCON,,manuelle
+دوليبران,arabe,nom,DOLIPRANE,,manuelle
+اوغمنتين,arabe,nom,AUGMENTIN,,manuelle
+أموكسيل,arabe,nom,AMOXIL,,manuelle
+كلاموكسيل,arabe,nom,CLAMOXYL,,manuelle
+فولتارين,arabe,nom,VOLTARENE,,manuelle
+بانادول,arabe,nom,PANADOL,,manuelle
+غلوكوفاج,arabe,nom,GLUCOPHAGE,,manuelle
+سبازفون,arabe,nom,SPASFON,,manuelle
+سميكتا,arabe,nom,SMECTA,,manuelle
+زيتروماكس,arabe,nom,ZITHROMAX,,manuelle
+فلاجيل,arabe,nom,FLAGYL,,manuelle
+موتيليوم,arabe,nom,MOTILIUM,,manuelle
+أسبيجيك,arabe,nom,ASPEGIC,,manuelle
+بريمبيران,arabe,nom,PRIMPERAN,,manuelle
+فنتولين,arabe,nom,VENTOLINE,,manuelle
+غافيسكون,arabe,nom,GAVISCON,,manuelle
+تاهور,arabe,nom,TAHOR,,manuelle
+ليفوتيروكس,arabe,nom,LEVOTHYROX,,manuelle
+باراسيتامول,arabe,dci,PARACETAMOL,,manuelle
+أموكسيسيلين,arabe,dci,AMOXICILLINE,,manuelle
+paracetamol,molecule,dci,PARACETAMOL,,manuelle
+paracétamol,molecule,dci,PARACETAMOL,,manuelle
+amoxicilline,molecule,dci,AMOXICILLINE,,manuelle
+amoxiciline,molecule,dci,AMOXICILLINE,,manuelle
+amoxicilline acide clavulanique,molecule,dci,AMOXICILLINE / ACIDE CLAVULANIQUE,,manuelle
+omeprazol,molecule,dci,OMEPRAZOLE,,manuelle
+metformine,molecule,dci,METFORMINE,,manuelle
+ibuprofene,molecule,dci,IBUPROFENE,,manuelle
+diclofenac,molecule,dci,DICLOFENAC,,manuelle
+azithromycine,molecule,dci,AZITHROMYCINE,,manuelle
+ciprofloxacine,molecule,dci,CIPROFLOXACINE,,manuelle
+amlodipine,molecule,dci,AMLODIPINE,,manuelle
+atorvastatine,molecule,dci,ATORVASTATINE,,manuelle
+fluconazol,molecule,dci,FLUCONAZOLE,,manuelle
+ceftriaxone,molecule,dci,CEFTRIAXONE,,manuelle
+doliprane 1000,nom_dosage,nom,DOLIPRANE,1000.0,manuelle
+doliprane 500,nom_dosage,nom,DOLIPRANE,500.0,manuelle
+augmentin 1g,nom_dosage,nom,AUGMENTIN,1000.0,manuelle
+glucophage 850,nom_dosage,nom,GLUCOPHAGE,850.0,manuelle
+tahor 20mg,nom_dosage,nom,TAHOR,20.0,manuelle
+amlor 5,nom_dosage,nom,AMLOR,5.0,manuelle
+mopral 20,nom_dosage,nom,MOPRAL,20.0,manuelle
+clamoxyl 1 g,nom_dosage,nom,CLAMOXYL,1000.0,manuelle
+inexium 40,nom_dosage,nom,INEXIUM,40.0,manuelle
+levothyrox 50,nom_dosage,nom,LEVOTHYROX,0.05,manuelle
+brufen 400,nom_dosage,nom,BRUFEN,400.0,manuelle
+coversyl 8mg,nom_dosage,nom,COVERSYL,8.0,manuelle
+progor,minuscules,nom,PROGOR,,generee
+progro,faute_1,nom,PROGOR,,generee
+proor,faute_2,nom,PROGOR,,generee
+progor 120 mg,nom_dosage,nom,PROGOR,120.0,generee
+blucin,minuscules,nom,BLUCIN,,generee
+blucn,faute_1,nom,BLUCIN,,generee
+blucn,faute_2,nom,BLUCIN,,generee
+blucin 15 mg,nom_dosage,nom,BLUCIN,15.0,generee
+algik,minuscules,nom,ALGIK,,generee
+algk,faute_1,nom,ALGIK,,generee
+alki,faute_2,nom,ALGIK,,generee
+algik 500 mg,nom_dosage,nom,ALGIK,500.0,generee
+supangine,minuscules,nom,SUPANGINE,,generee
+supangne,faute_1,nom,SUPANGINE,,generee
+sypngine,faute_2,nom,SUPANGINE,,generee
+supangine 125 mg,nom_dosage,nom,SUPANGINE,125.0,generee
+epivir,minuscules,nom,EPIVIR,,generee
+eipivir,faute_1,nom,EPIVIR,,generee
+epviri,faute_2,nom,EPIVIR,,generee
+epivir 150 mg,nom_dosage,nom,EPIVIR,150.0,generee
+docewin,minuscules,nom,DOCEWIN,,generee
+doecwin,faute_1,nom,DOCEWIN,,generee
+droewin,faute_2,nom,DOCEWIN,,generee
+docewin 80 mg,nom_dosage,nom,DOCEWIN,80.0,generee
+diapharm,minuscules,nom,DIAPHARM,,generee
+diavharm,faute_1,nom,DIAPHARM,,generee
+diharm,faute_2,nom,DIAPHARM,,generee
+diapharm 10 mg,nom_dosage,nom,DIAPHARM,10.0,generee
+catacol,minuscules,nom,CATACOL,,generee
+cataocl,faute_1,nom,CATACOL,,generee
+cstucol,faute_2,nom,CATACOL,,generee
+streptocid,minuscules,nom,STREPTOCID,,generee
+streptocuid,faute_1,nom,STREPTOCID,,generee
+strxptocid,faute_2,nom,STREPTOCID,,generee
+streptocid 500 mg,nom_dosage,nom,STREPTOCID,500.0,generee
+biguan,minuscules,nom,BIGUAN,,generee
+bigulan,faute_1,nom,BIGUAN,,generee
+biqun,faute_2,nom,BIGUAN,,generee
+biguan 500 mg,nom_dosage,nom,BIGUAN,500.0,generee
+ringer,minuscules,nom,RINGER,,generee
+runger,faute_1,nom,RINGER,,generee
+rmitnger,faute_2,nom,RINGER,,generee
+ringer 600 mg,nom_dosage,nom,RINGER,600.0,generee
+sulpidal,minuscules,nom,SULPIDAL,,generee
+sulpiadl,faute_1,nom,SULPIDAL,,generee
+slupial,faute_2,nom,SULPIDAL,,generee
+sulpidal 50 mg,nom_dosage,nom,SULPIDAL,50.0,generee
+nocol,minuscules,nom,NOCOL,,generee
+ncool,faute_1,nom,NOCOL,,generee
+noool,faute_2,nom,NOCOL,,generee
+nocol 20 mg,nom_dosage,nom,NOCOL,20.0,generee
+bacqure,minuscules,nom,BACQURE,,generee
+bacque,faute_1,nom,BACQURE,,generee
+bacrure,faute_2,nom,BACQURE,,generee
+bacqure 500 mg,nom_dosage,nom,BACQURE,500.0,generee
+panfurex,minuscules,nom,PANFUREX,,generee
+panfuerx,faute_1,nom,PANFUREX,,generee
+pnafrex,faute_2,nom,PANFUREX,,generee
+panfurex 200 mg,nom_dosage,nom,PANFUREX,200.0,generee
+ketoflex,minuscules,nom,KETOFLEX,,generee
+keoflex,faute_1,nom,KETOFLEX,,generee
+kceoflex,faute_2,nom,KETOFLEX,,generee
+ketoflex 50 mg,nom_dosage,nom,KETOFLEX,50.0,generee
+alodont,minuscules,nom,ALODONT,,generee
+alrodont,faute_1,nom,ALODONT,,generee
+aldoognt,faute_2,nom,ALODONT,,generee
+alodont 5 mg,nom_dosage,nom,ALODONT,5.0,generee
+allergocrom,minuscules,nom,ALLERGOCROM,,generee
+allervgocrom,faute_1,nom,ALLERGOCROM,,generee
+allergqorom,faute_2,nom,ALLERGOCROM,,generee
+allergocrom 20 mg,nom_dosage,nom,ALLERGOCROM,20.0,generee
+belmazol,minuscules,nom,BELMAZOL,,generee
+bemazol,faute_1,nom,BELMAZOL,,generee
+belazsl,faute_2,nom,BELMAZOL,,generee
+belmazol 20 mg,nom_dosage,nom,BELMAZOL,20.0,generee
+deroxat,minuscules,nom,DEROXAT,,generee
+droxat,faute_1,nom,DEROXAT,,generee
+drcoxat,faute_2,nom,DEROXAT,,generee
+deroxat 20 mg,nom_dosage,nom,DEROXAT,20.0,generee
+dilator,minuscules,nom,DILATOR,,generee
+dilatir,faute_1,nom,DILATOR,,generee
+dihlaror,faute_2,nom,DILATOR,,generee
+dilator 100 mcg,nom_dosage,nom,DILATOR,0.1,generee
+moneva,minuscules,nom,MONEVA,,generee
+moneda,faute_1,nom,MONEVA,,generee
+mlonoeva,faute_2,nom,MONEVA,,generee
+moneva 0.075 mg,nom_dosage,nom,MONEVA,0.075,generee
+penitard,minuscules,nom,PENITARD,,generee
+penitad,faute_1,nom,PENITARD,,generee
+pxeitard,faute_2,nom,PENITARD,,generee
+algixene,minuscules,nom,ALGIXENE,,generee
+algixene,faute_1,nom,ALGIXENE,,generee
+algiieene,faute_2,nom,ALGIXENE,,generee
+algixene 250 mg,nom_dosage,nom,ALGIXENE,250.0,generee
+nupentin,minuscules,nom,NUPENTIN,,generee
+nuentin,faute_1,nom,NUPENTIN,,generee
+npetin,faute_2,nom,NUPENTIN,,generee
+nupentin 300 mg,nom_dosage,nom,NUPENTIN,300.0,generee
+curam,minuscules,nom,CURAM,,generee
+cnram,faute_1,nom,CURAM,,generee
+cugrm,faute_2,nom,CURAM,,generee
+curam 1 g,nom_dosage,nom,CURAM,1000.0,generee
+solupred,minuscules,nom,SOLUPRED,,generee
+solured,faute_1,nom,SOLUPRED,,generee
+solupred,faute_2,nom,SOLUPRED,,generee
+solupred 5 mg,nom_dosage,nom,SOLUPRED,5.0,generee
+pyostacine,minuscules,nom,PYOSTACINE,,generee
+pyostacige,faute_1,nom,PYOSTACINE,,generee
+poystbcine,faute_2,nom,PYOSTACINE,,generee
+pyostacine 500 mg,nom_dosage,nom,PYOSTACINE,500.0,generee
+sepcen,minuscules,nom,SEPCEN,,generee
+sqepcen,faute_1,nom,SEPCEN,,generee
+secn,faute_2,nom,SEPCEN,,generee
+sepcen 250 mg,nom_dosage,nom,SEPCEN,250.0,generee
+kenalcol,minuscules,nom,KENALCOL,,generee
+knalcol,faute_1,nom,KENALCOL,,generee
+ksnalcml,faute_2,nom,KENALCOL,,generee
+kenalcol 44.5 mg,nom_dosage,nom,KENALCOL,44.5,generee
+destec,minuscules,nom,DESTEC,,generee
+dvestec,faute_1,nom,DESTEC,,generee
+deestc,faute_2,nom,DESTEC,,generee
+destec 5 mg,nom_dosage,nom,DESTEC,5.0,generee
+liposic,minuscules,nom,LIPOSIC,,generee
+lipeosic,faute_1,nom,LIPOSIC,,generee
+lpkosic,faute_2,nom,LIPOSIC,,generee
+oxybut,minuscules,nom,OXYBUT,,generee
+oxybt,faute_1,nom,OXYBUT,,generee
+oqylut,faute_2,nom,OXYBUT,,generee
+oxybut 5 mg,nom_dosage,nom,OXYBUT,5.0,generee
+erbitux,minuscules,nom,ERBITUX,,generee
+eribtux,faute_1,nom,ERBITUX,,generee
+erbotxu,faute_2,nom,ERBITUX,,generee
+erbitux 5 mg,nom_dosage,nom,ERBITUX,5.0,generee
+trusopt,minuscules,nom,TRUSOPT,,generee
+trusotp,faute_1,nom,TRUSOPT,,generee
+tusopt,faute_2,nom,TRUSOPT,,generee
+zanocin,minuscules,nom,ZANOCIN,,generee
+zanocin,faute_1,nom,ZANOCIN,,generee
+zanvcin,faute_2,nom,ZANOCIN,,generee
+zanocin 400 mg,nom_dosage,nom,ZANOCIN,400.0,generee
+activelle,minuscules,nom,ACTIVELLE,,generee
+activielle,faute_1,nom,ACTIVELLE,,generee
+aictivele,faute_2,nom,ACTIVELLE,,generee
+activelle 1 mg,nom_dosage,nom,ACTIVELLE,1.0,generee
+tecan,minuscules,nom,TECAN,,generee
+tcean,faute_1,nom,TECAN,,generee
+trcean,faute_2,nom,TECAN,,generee
+tecan 100 mg,nom_dosage,nom,TECAN,100.0,generee
+tritazide,minuscules,nom,TRITAZIDE,,generee
+tritaide,faute_1,nom,TRITAZIDE,,generee
+titazire,faute_2,nom,TRITAZIDE,,generee
+tritazide 5 mg,nom_dosage,nom,TRITAZIDE,5.0,generee
+cicaderma,minuscules,nom,CICADERMA,,generee
+cicaderam,faute_1,nom,CICADERMA,,generee
+ciadnrma,faute_2,nom,CICADERMA,,generee

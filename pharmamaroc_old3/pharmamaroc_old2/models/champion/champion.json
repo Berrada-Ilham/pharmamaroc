@@ -1,0 +1,14 @@
+{
+  "nom": "pharmamaroc-recherche",
+  "version": 1,
+  "alias": "champion",
+  "run_id": "9cc2a92d5730408795d5ed889023e226",
+  "moteur": "hybride",
+  "eval_set_md5": "0933d8953853391abdd4ca134a6d7991",
+  "metriques": {
+    "recall_at_1": 0.9181,
+    "recall_at_5": 0.9655,
+    "mrr_at_10": 0.9364,
+    "latence_p95_ms": 9.8816
+  }
+}
