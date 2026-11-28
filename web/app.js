@@ -217,9 +217,17 @@ async function chercherEtablissements() {
       : `${n.toLocaleString("fr-MA")} établissement${n > 1 ? "s" : ""}${n > 60 ? " — les 60 premiers sont affichés, précisez la commune pour affiner" : ""}. ${d.note}`;
     $("#liste-etab").innerHTML = d.etablissements.map((e) => {
       const h = e.type_etablissement === "Hôpital";
+      // Beaucoup d'établissements portent seulement le nom du lieu : on précise le type pour que
+      // Google Maps trouve l'établissement et pas la ville.
+      const deja = /h[oô]pital|chu|centre|dispensaire|clinique|laboratoire|csu|csr/i.test(e.nom);
+      const prefixe = deja ? "" : (h ? "Hôpital " : (e.categorie === "DR" ? "Dispensaire " : "Centre de santé "));
+      const lieu = encodeURIComponent(`${prefixe}${e.nom}, ${e.commune}, Maroc`);
+      const carte = `https://www.google.com/maps/search/?api=1&query=${lieu}`;
+      const trajet = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
       return `<li class="etab__item"><span class="etab__icone ${h ? "etab__icone--h" : "etab__icone--c"}" title="${esc(e.categorie_libelle)}">${esc(e.categorie)}</span>
-        <span class="etab__nom">${esc(e.nom)}</span>
-        <span class="etab__lieu">${esc(e.categorie_libelle)} — ${esc(e.commune)}, ${esc(e.region)}</span></li>`;
+        <a class="etab__nom" href="${carte}" target="_blank" rel="noopener">${esc(e.nom)}<span class="visuellement-cache"> (ouvre Google Maps)</span></a>
+        <span class="etab__lieu">${esc(e.categorie_libelle)} — ${esc(e.commune)}, ${esc(e.region)}</span>
+        <a class="etab__trajet" href="${trajet}" target="_blank" rel="noopener">Itinéraire</a></li>`;
     }).join("");
   } catch {
     etat.textContent = "Le service ne répond pas. Vérifiez que l'API est lancée, puis réessayez.";

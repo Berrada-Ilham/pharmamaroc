@@ -159,7 +159,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 .etab__icone { grid-row: span 2; justify-self: start; min-width: 34px; padding: 0 .35rem; white-space: nowrap; height: 34px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: var(--t-1); }
 .etab__icone--h { background: var(--vert); color: #fff; }
 .etab__icone--c { background: var(--vert-clair); color: var(--vert); }
-.etab__nom { font-weight: 700; }
+.etab__nom { font-weight: 700; color: var(--encre); text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.etab__nom:hover { color: var(--vert); text-decoration-color: currentColor; }
+.etab__trajet { grid-column: 2; justify-self: start; margin-top: .2rem; font-size: var(--t-1); font-weight: 700; color: var(--vert); text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--vert); border-radius: 999px; }
+.etab__trajet:hover { background: var(--vert); color: #fff; }
 .etab__lieu { color: var(--encre-douce); font-size: var(--t-1); }
 
 /* ---------- Pied de page ---------- */
