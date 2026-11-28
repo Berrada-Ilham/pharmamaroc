@@ -18,3 +18,4 @@ pytest>=8.0
 # pip install sentence-transformers
 pyyaml>=6.0
 dvc>=3.50
+evidently>=0.7

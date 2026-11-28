@@ -95,3 +95,10 @@ def test_site_web_servi(client):
     r = client.get("/")
     assert r.status_code == 200 and "PharmaMaroc" in r.text
     assert client.get("/static/app.js").status_code == 200
+
+
+def test_metriques_prometheus(client):
+    client.get("/search", params={"q": "doliprane"})
+    texte = client.get("/metrics").text
+    assert "pharmamaroc_recherches_total" in texte
+    assert "pharmamaroc_modele_info" in texte

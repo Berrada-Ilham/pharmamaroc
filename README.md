@@ -69,3 +69,16 @@ data/raw ──prepare──► data/processed ──eval_set──► data/eval
 **GitHub Actions** (`.github/workflows/mlops.yml`) : à chaque push, le pipeline est reconstruit depuis
 les données brutes, le contrôle qualité est appliqué, l'API est testée, l'image Docker est construite,
 testée, puis publiée sur `ghcr.io` (branche `main` uniquement).
+
+## Surveillance (phase 6)
+| Outil | Adresse | Rôle |
+|---|---|---|
+| Prometheus | http://127.0.0.1:9090 | Relève les compteurs de l'API toutes les 5 s (`/metrics`) |
+| Grafana | http://127.0.0.1:3000 | Tableau de bord « PharmaMaroc » (admin / pharmamaroc pour modifier) |
+| Evidently | `python monitoring/drift_report.py` | Rapport de dérive des recherches (HTML dans `monitoring/rapports/`) |
+
+Compteurs métier : recherches par langue, avis 👍/👎, fiches d'équivalents avec économie, économie affichée, version du modèle.
+
+Démo : `docker compose up --build`, puis
+`python monitoring/simulate_traffic.py --scenario normal --n 200` (pas de dérive) et
+`python monitoring/simulate_traffic.py --scenario derive --n 200` (dérive détectée par Evidently).

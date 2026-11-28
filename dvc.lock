@@ -23,15 +23,15 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: e656e0843e2f690fe7b440c159562b30.dir
-      size: 1052880
+      md5: 7a2c135208f84e33ea00c08f9353bc63.dir
+      size: 1052892
       nfiles: 5
   eval_set:
     cmd: python scripts/build_eval_set.py
     deps:
     - path: data/processed/medicaments.parquet
       hash: md5
-      md5: 4459f070b900cd47ef65332dc26739ab
+      md5: 730b4790610d517e8d3233fef1eda03b
       size: 487492
     - path: scripts/build_eval_set.py
       hash: md5
@@ -45,18 +45,18 @@ stages:
     outs:
     - path: data/eval/requetes_test.csv
       hash: md5
-      md5: 48d1c9c6e704fc323e110de1f4ac9c4c
-      size: 10281
+      md5: 0933d8953853391abdd4ca134a6d7991
+      size: 10048
   train:
     cmd: python pipeline/train.py
     deps:
     - path: data/eval/requetes_test.csv
       hash: md5
-      md5: 48d1c9c6e704fc323e110de1f4ac9c4c
-      size: 10281
+      md5: 0933d8953853391abdd4ca134a6d7991
+      size: 10048
     - path: data/processed/corpus_recherche.parquet
       hash: md5
-      md5: d8d6c4e31a58362d22be95dbe835dd9d
+      md5: 06d10096edc3773595754e420b0dfe6c
       size: 352958
     - path: pipeline/train.py
       hash: md5
@@ -86,15 +86,15 @@ stages:
     outs:
     - path: metrics/search.json
       hash: md5
-      md5: b6aae56dc90a00125b587d3c400e21d8
-      size: 729
+      md5: a7434b052a47cf6f6fe3f15364a75ef5
+      size: 698
   export:
     cmd: python scripts/export_champion.py
     deps:
     - path: metrics/search.json
       hash: md5
-      md5: b6aae56dc90a00125b587d3c400e21d8
-      size: 729
+      md5: a7434b052a47cf6f6fe3f15364a75ef5
+      size: 698
     - path: scripts/export_champion.py
       hash: md5
       md5: d0c1c7eb79304283726415414fc7d2c2
@@ -102,6 +102,6 @@ stages:
     outs:
     - path: models/champion
       hash: md5
-      md5: ae958113ee2270396b75c6a4b495761c.dir
-      size: 382211
-      nfiles: 11
+      md5: f8c1b34f4f6baf781e939c7277ff2fc9.dir
+      size: 385120
+      nfiles: 12

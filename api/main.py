@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import time
 import os
 import sys
 from contextlib import asynccontextmanager
@@ -69,6 +70,22 @@ def _medicament(r: pd.Series) -> dict:
     }
 
 
+def _journaliser_recherche(q: str, res: pd.DataFrame, latence_ms: float) -> None:
+    """Journal ANONYME des recherches (aucune donnée personnelle) : sert à détecter la dérive
+    des données avec Evidently (monitoring/drift_report.py)."""
+    from monitoring_features import caracteristiques_requete
+    ligne = caracteristiques_requete(q, res.iloc[0] if len(res) else None)
+    ligne.update(horodatage=datetime.now(timezone.utc).isoformat(), latence_ms=round(latence_ms, 2),
+                 modele_version=str(ETAT["infos_modele"].get("version", "?")))
+    fichier = FEEDBACK_DIR / "requetes.csv"
+    nouveau = not fichier.exists()
+    with fichier.open("a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(ligne))
+        if nouveau:
+            w.writeheader()
+        w.writerow(ligne)
+
+
 def _infos_modele(uri: str) -> dict:
     fichier = Path(uri) / "champion.json"
     if fichier.exists():
@@ -92,6 +109,9 @@ async def lifespan(app: FastAPI):
     ETAT["taille_groupe"] = med[med["dosage_connu"]].groupby("cle_equivalence")["nom"].size()
     ETAT["etab"] = pd.read_parquet(DATA_DIR / "etablissements.parquet")
     FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
+    if M_MODELE is not None:
+        M_MODELE.labels(str(ETAT["infos_modele"].get("version", "?")),
+                        str(ETAT["infos_modele"].get("moteur", "?"))).set(1)
     yield
     ETAT.clear()
 
@@ -115,12 +135,28 @@ def accueil():
     return FileResponse(WEB_DIR / "index.html")
 
 
-# Métriques Prometheus (latence, nombre de requêtes…) exposées sur /metrics
+# ---------------------------------------------------------------------------
+# Surveillance : métriques Prometheus exposées sur /metrics
+#   - techniques (automatiques) : nombre de requêtes, latence, codes d'erreur par route
+#   - métier (ci-dessous) : recherches par langue, avis 👍/👎, économies affichées, version du modèle
+# ---------------------------------------------------------------------------
 try:
+    from prometheus_client import Counter, Gauge, Histogram
     from prometheus_fastapi_instrumentator import Instrumentator
-    Instrumentator().instrument(app).expose(app, include_in_schema=False)
+    Instrumentator(excluded_handlers=["/metrics", "/static.*"]).instrument(
+        app, latency_lowr_buckets=(.005, .01, .025, .05, .1, .25, .5, 1)).expose(
+        app, include_in_schema=False)
+    M_RECHERCHES = Counter("pharmamaroc_recherches_total", "Recherches effectuées", ["langue", "avec_dosage"])
+    M_LATENCE_MODELE = Histogram("pharmamaroc_modele_latence_secondes", "Temps de calcul du moteur de recherche",
+                                 buckets=(.005, .01, .02, .05, .1, .25, .5, 1))
+    M_FEEDBACK = Counter("pharmamaroc_feedback_total", "Avis des utilisateurs sur un résultat", ["utile"])
+    M_EQUIV = Counter("pharmamaroc_equivalents_consultes_total", "Fiches d'équivalents consultées",
+                      ["economie_trouvee"])
+    M_ECONOMIE = Histogram("pharmamaroc_economie_pct", "Économie affichée (générique le moins cher, %)",
+                           buckets=(5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100))
+    M_MODELE = Gauge("pharmamaroc_modele_info", "Modèle en production", ["version", "moteur"])
 except ImportError:  # optionnel en local
-    pass
+    M_RECHERCHES = M_LATENCE_MODELE = M_FEEDBACK = M_EQUIV = M_ECONOMIE = M_MODELE = None
 
 
 # ---------------------------------------------------------------------------
@@ -137,7 +173,15 @@ def rechercher(q: str = Query(..., min_length=1, max_length=100,
                               examples=["doliprane 1000"]),
                k: int = Query(10, ge=1, le=50)):
     """Recherche intelligente : tolère les fautes de frappe, l'écriture arabe et lit le dosage."""
+    t0 = time.perf_counter()
     res = ETAT["modele"].predict(pd.DataFrame({"requete": [q]}), params={"k": k}).head(k)
+    latence = time.perf_counter() - t0
+    _journaliser_recherche(q, res, 1000 * latence)
+    if M_RECHERCHES is not None:
+        from search import contient_arabe, dosages_requete_mg, preparer_requete
+        M_RECHERCHES.labels("arabe" if contient_arabe(q) else "latin",
+                            "oui" if dosages_requete_mg(preparer_requete(q)) else "non").inc()
+        M_LATENCE_MODELE.observe(latence)
     med = ETAT["med_par_code"]
     sorties = []
     for _, r in res.iterrows():
@@ -187,6 +231,10 @@ def equivalents(code: str):
 
     moins_cher = next((e for e in liste if e.ppv_unitaire is not None
                        and e.economie_par_unite is not None and e.economie_par_unite > 0), None)
+    if M_EQUIV is not None:
+        M_EQUIV.labels("oui" if moins_cher else "non").inc()
+        if moins_cher:
+            M_ECONOMIE.observe(moins_cher.economie_pct)
     return ReponseEquivalents(produit=Medicament(**_medicament(p)), nb_equivalents=len(liste) - 1,
                               equivalents=liste, moins_cher=moins_cher)
 
@@ -221,6 +269,8 @@ def regions():
 def feedback(f: Feedback):
     """Enregistre un 👍/👎 sur un résultat. Ces retours enrichiront le jeu de test (MLOps)."""
     _produit(f.code)  # 404 si le code n'existe pas
+    if M_FEEDBACK is not None:
+        M_FEEDBACK.labels("oui" if f.utile else "non").inc()
     fichier = FEEDBACK_DIR / "feedback.csv"
     nouveau = not fichier.exists()
     with fichier.open("a", newline="", encoding="utf-8") as fh:
