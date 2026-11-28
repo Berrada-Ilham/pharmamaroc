@@ -1,6 +1,6 @@
 # PharmaMaroc : application + surveillance
 #   docker compose up --build
-#   Site + API  : http://127.0.0.1:8000
+#   Site + API  : http://127.0.0ipconfig /flushdns
 #   Prometheus  : http://127.0.0.1:9090
 #   Grafana     : http://127.0.0.1:3000   (tableau de bord "PharmaMaroc", lecture sans mot de passe)
 services:
