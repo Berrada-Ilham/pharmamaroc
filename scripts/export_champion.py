@@ -20,6 +20,19 @@ NOM_MODELE = "pharmamaroc-recherche"
 DEST = RACINE / "models" / "champion"
 
 
+def _rendre_portable(dossier: Path) -> None:
+    """Le modèle est enregistré "à partir du code" : MLmodel garde le chemin du fichier de code.
+    Sous Windows ce chemin vaut "C:\\Projets\\...\\search_model.py" et devient illisible sous Linux
+    (conteneur Docker). On ne garde que le nom du fichier, qui est copié dans le dossier du modèle."""
+    import re
+
+    mlmodel = dossier / "MLmodel"
+    texte = mlmodel.read_text(encoding="utf-8")
+    texte = re.sub(r"(model_code_path:\s*)(.+)",
+                   lambda m: m.group(1) + re.split(r"[\\\\/]", m.group(2).strip().strip("'\""))[-1], texte)
+    mlmodel.write_text(texte, encoding="utf-8")
+
+
 def main():
     mlflow.set_tracking_uri(f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}")
     client = MlflowClient()
@@ -31,6 +44,8 @@ def main():
     DEST.parent.mkdir(parents=True, exist_ok=True)
     mlflow.artifacts.download_artifacts(artifact_uri=f"models:/{NOM_MODELE}@champion",
                                         dst_path=str(DEST))
+
+    _rendre_portable(DEST)
 
     infos = {
         "nom": NOM_MODELE, "version": version.version, "alias": "champion",

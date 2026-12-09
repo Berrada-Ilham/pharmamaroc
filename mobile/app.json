@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "PharmaMaroc",
+    "slug": "pharmamaroc",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "ma.emsi.pharmamaroc",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E6E52",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PharmaMaroc accède à vos photos pour lire une ordonnance.",
+          "cameraPermission": "PharmaMaroc utilise l'appareil photo pour scanner une ordonnance."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "PharmaMaroc utilise votre position pour trouver les pharmacies les plus proches."
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
